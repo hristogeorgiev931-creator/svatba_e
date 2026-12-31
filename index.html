@@ -325,14 +325,14 @@ footer .ra-line span{font-size:inherit;letter-spacing:0;text-transform:none;colo
 .ra-rays{position:absolute;left:50%;top:30%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,232,170,.2) 0deg 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);animation:ra-turn 120s linear infinite}
 .ra-scroll{position:absolute;inset:0;overflow:auto;display:grid;place-items:center;padding:14px}
 .ra-card{position:relative;width:min(430px,100%);padding:12px 12px 22px;background:var(--card);border:1px solid var(--gold);box-shadow:0 0 90px rgba(255,220,130,.6),0 30px 60px -20px rgba(10,15,40,.7);display:grid;justify-items:center;text-align:center;animation:ra-down 2.6s cubic-bezier(.16,.84,.3,1) .25s both}
-.ra-card img{display:block;height:min(54vh,518px);height:min(54svh,518px);width:auto;max-width:100%;aspect-ratio:1122/1402;object-fit:cover;border:1px solid var(--gold)}
+.ra-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(2.6);transform-origin:48% 0;animation:ra-zoom 2.2s cubic-bezier(.45,0,.2,1) 3.1s backwards}
 .ra-card h2{font-size:2.7rem;font-weight:600;line-height:1;margin:14px 0 4px}
 .ra-card p{margin:0;padding:0 8px;max-width:36ch;text-wrap:balance}
 .ra-who{font-size:.86rem;line-height:1.5;color:var(--muted)}
 .ra-says{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:1.2rem;line-height:1.3;margin-top:10px!important}
 .ra-says strong{display:block;font-weight:600;font-size:1.55rem;color:var(--accent)}
 .ra-card .btn{margin-top:14px}
-.ra-pic{position:relative;max-width:100%}
+.ra-pic{position:relative;overflow:hidden;width:100%;height:min(56vh,500px);height:min(56svh,500px);border:1px solid var(--gold)}
 .ra-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .ra-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 35%,#fffdf2 0,#ffe9ae 45%,rgba(255,220,130,.5) 100%);animation:ra-flash 1.5s ease-out 2.35s}
 .ra.out .ra-card{animation:ra-up .7s cubic-bezier(.6,0,.9,.4) both}
@@ -341,10 +341,12 @@ footer .ra-line span{font-size:inherit;letter-spacing:0;text-transform:none;colo
 @keyframes ra-sky{from{opacity:0}}
 @keyframes ra-turn{to{transform:rotate(360deg)}}
 @keyframes ra-down{from{transform:translateY(-115vh)}}
+@keyframes ra-zoom{from{transform:none}}
 @keyframes ra-up{to{transform:translateY(-115vh)}}
 @keyframes ra-flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
 @media (max-width:760px){.ra-line{flex-direction:column;gap:4px}}
-@media (max-height:640px){.ra-card img{height:min(46vh,518px)}.ra-card h2{font-size:2.2rem;margin-top:10px}}
+@media (max-height:640px){.ra-pic{height:46vh;height:46svh}.ra-card h2{font-size:2.2rem;margin-top:10px}}
+@media (max-height:700px) and (min-width:700px){.ra-card{width:min(860px,100%);padding:12px;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:20px}.ra-card>*{grid-column:2}.ra-card h2{grid-row:2;font-size:2.7rem}.ra-who{grid-row:3}.ra-says{grid-row:4}.ra-card .btn{grid-row:5}.ra-pic{grid-column:1;grid-row:1/-1;height:84vh;height:84svh}}
 @media (prefers-reduced-motion:reduce){.ra *{animation:none!important}}
 </style>
 <link rel="preload" as="image" href="emil-ra.jpg">
